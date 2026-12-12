@@ -1,0 +1,2402 @@
+{
+  "meta": {
+    "project": "团结桥分园 · Kindergarten Living Diorama",
+    "version": "4.0",
+    "date": "2026-11-30",
+    "unit": "m",
+    "axis": {
+      "up": "Y",
+      "east": "+X",
+      "south": "+Z"
+    },
+    "origin": "gate.center",
+    "note": "尺寸唯一真源。改任何比例只改本文件，不碰模型。",
+    "revisions": [
+      "3.2（2026-11-30 G2）：补作息三处空档——15:15–15:20 盥洗、15:45–16:00 整理·家长门外排队、16:30–17:00 离园保洁；原 17:00–17:00 零长度「闭园」并入末段。其余尺寸零改动。",
+      "3.3（2026-11-30 G2）：新增 rooms[] 房间表（17 间：3 层走廊 + 3 个楼梯厅 + 3F 会议室 + 短翼连接厅 2 + 7 个班 + 露台）、floors[] 楼层索引、classes[].room 关联、班级单元 parts[]（活动/午睡/盥洗/储藏/绘本角）、doors[] 门（含朝向与净宽）、cameras[] 8 机位；圆弧楼梯塔改为显式 footprint，声明内院凸出 12.57 ㎡ 与切角 6 处。分区、场地、班额、作息时长全部未变。",
+      "3.4（2026-11-30 G2 修订 · 用户口述纠错）：①三楼短翼改出 2.2 m 走廊（corridor.main.3F.short，39.6 ㎡）贴西外墙南北贯通，露台由走廊直接进、不再穿会议室；露台由 117 ㎡ 调为 77.52 ㎡（6.8×11.4，扣塔切角净 64.95），会议室挪到露台南侧 6.8×6.6=44.88 ㎡，整块避开塔切角（净面积即毛面积，12 座 3.7 ㎡/座）；②分楼补齐 12 间房与三层走廊（corridor.annex.<f>F，52.8 ㎡/层），行政会议室 5×7.8=39 ㎡（10 座）与园办、档案的门全开在分楼走廊上；③主楼↔分楼仅 1 处门（x=−19.5，正对夹角楼梯厅），其余墙体封闭，新增 E7 断言锁定。塔切角 3F 改为切露台。总图分区、场地、班额、作息均未动。",
+      "3.5（2026-11-30 G2 修订 · 用户口述动线）：①1F 小一班与小二班对调、2F 中一班与中二班对调——自长翼东端进入由东向西数：一班→二班→楼梯厅→夹角，右转南下即短翼端头班（宝宝班/大二班），与口述完全一致；塔切角随之改挂 xiaoer/zhonger。②大二班内部按实景重排：进门先午睡房（45 ㎡）→ 中部小过道（10.8 ㎡，西端墙内嵌独立卫生间 5.4 ㎡）→ 尽端活动室（55.8 ㎡）。③分楼三层按口述定方位：1F 食堂拆准备间/灶台/取餐三区；2F 美食屋（左手）· 美术专室（正对楼梯口，最大）· 仓库（右手靠墙小间）；3F 行政会议室（左手 70.2）· 行政办公室（正对楼梯口 62.4）· 园长办公室（右手 54.6）。④新增 site.gatehouse 门卫室 5×4（前庭西侧，进大门左手第一间）。面积总和、分区、班额、作息均未变。",
+      "3.6（2026-11-30 G2 修订 · 用户口述纠错②）：①**门卫室位置纠错**——v3.5 误放在前庭西端（x −23…−18，离大门 20 m），实际紧贴大门东侧（x 2…7，5×4），符合提示词「右侧门卫室」；②**动线锁定**：校门→门卫室→沿东侧北上→长翼东端进楼（第一间即小一班／中一班，故这两个班离校门口最近）→西行 小二班／中二班→楼梯厅→夹角右转→宝宝班／大二班，全程单向不回头，写入 `site.walk.steps` 六站；③分楼三层走廊补 `stairAt: −11`（楼梯口在廊中部），使「正对楼梯口的是美术／行政办公室」可核对；④方位口径统一改为平面图左右（站在楼梯口面朝房间一侧：左手＝西、右手＝东），不再用「面向北/南」描述。班级顺序、面积、分区、班额、作息均未变。",
+      "4.0（2026-11-30 G2 重排 · 用户按实拍草图纠错）：①大门在门卫室**东**侧（原先画反），门卫室 5×4 在前庭西侧，旁接 2.7 m 宽入园连廊直通短翼走廊；②1F 自连廊进楼第一间小一班、第二间小二班，宝宝班移到长翼东端；2F 楼梯厅正南中一班→中二班，长翼自西向东 仓库→建构专室→科学发现室→大二班；3F 楼梯厅正南大一班→最外侧彩钢三楼活动场，长翼自西向东 小仓库→阅览室→教师会议室；③分楼改到楼梯厅**西侧**（10×24 靠西墙，与主楼仅楼梯厅一处门），楼梯厅正北改为自行车棚/电瓶车停放；④原「连接厅」一半改打印室＋保健室；⑤庭院补植：小木屋所在桂花树、门卫室外石榴树＋圆形木坐台、香樟、楼梯口花架＋两排座位＋花台爬藤、围墙顶猫（仅无幼儿户外时出现）。面积账：每层主楼 486＝长翼 270＋短翼 216，分楼 240，十分区合计 2880。",
+      "4.0（2026-11-30 G2 重排 · 用户按实拍草图纠错）：①大门在门卫室**东**侧（原先画反），门卫室 5×4 在前庭西侧，旁接 2.7 m 宽入园连廊直通短翼走廊；②1F 自连廊进楼第一间小一班、第二间小二班，宝宝班移到长翼东端；2F 楼梯厅正南中一班→中二班，长翼自西向东 仓库→建构专室→科学发现室→大二班；3F 楼梯厅正南大一班→最外侧彩钢三楼活动场，长翼自西向东 小仓库→阅览室→教师会议室；③分楼改到楼梯厅**西侧**（10×24 靠西墙，与主楼仅楼梯厅一处门），楼梯厅正北改为自行车棚/电瓶车停放；④原「连接厅」一半改打印室＋保健室；⑤庭院补植：小木屋所在桂花树、门卫室外石榴树＋圆形木坐台、香樟、楼梯口花架＋两排座位＋花台爬藤、围墙顶猫（仅无幼儿户外时出现）。面积账：每层主楼 486＝长翼 270＋短翼 216，分楼 240，十分区合计 2880。"
+    ]
+  },
+  "site": {
+    "size": [
+      60,
+      48
+    ],
+    "area": 2880,
+    "wallHeight": 2.2,
+    "boundary": {
+      "x": [
+        -24,
+        36
+      ],
+      "z": [
+        -48,
+        0
+      ]
+    },
+    "gate": {
+      "center": [
+        0,
+        0
+      ],
+      "width": 4,
+      "type": "电动推拉门＋铁艺小门",
+      "note": "大门在门卫室东侧 5 m 处；门头园名、门外黄色网格禁停线"
+    },
+    "axisNote": "北 = −Z，南（大门）= 0；东 = +X"
+  },
+  "zones": [
+    {
+      "id": "zone.annex",
+      "name": "分楼本体",
+      "kind": "service",
+      "rect": [
+        [
+          -24,
+          -48
+        ],
+        [
+          -14,
+          -24
+        ]
+      ],
+      "note": "食堂/美术仓库美食屋/办公会议，西侧独立 3 层",
+      "area": 240
+    },
+    {
+      "id": "zone.main.long",
+      "name": "主楼长翼",
+      "kind": "building",
+      "rect": [
+        [
+          -14,
+          -38
+        ],
+        [
+          16,
+          -29
+        ]
+      ],
+      "note": "30×9，北翼",
+      "area": 270
+    },
+    {
+      "id": "zone.main.short",
+      "name": "主楼短翼",
+      "kind": "building",
+      "rect": [
+        [
+          -14,
+          -29
+        ],
+        [
+          -2,
+          -11
+        ]
+      ],
+      "note": "12×18，西翼",
+      "area": 216
+    },
+    {
+      "id": "zone.courtyard",
+      "name": "内院",
+      "kind": "playground",
+      "rect": [
+        [
+          -2,
+          -29
+        ],
+        [
+          28,
+          -9
+        ]
+      ],
+      "note": "30×20",
+      "area": 600
+    },
+    {
+      "id": "zone.east.yard",
+      "name": "东院",
+      "kind": "playground",
+      "rect": [
+        [
+          28,
+          -29
+        ],
+        [
+          36,
+          -9
+        ]
+      ],
+      "note": "建构·攀爬·滑梯·沙水沿东墙",
+      "area": 160
+    },
+    {
+      "id": "zone.forecourt",
+      "name": "前庭",
+      "kind": "entry",
+      "rect": [
+        [
+          -24,
+          -9
+        ],
+        [
+          36,
+          0
+        ]
+      ],
+      "note": "60×9 入园广场",
+      "area": 540
+    },
+    {
+      "id": "zone.north.strip",
+      "name": "北侧车棚带",
+      "kind": "service",
+      "rect": [
+        [
+          -14,
+          -48
+        ],
+        [
+          36,
+          -38
+        ]
+      ],
+      "note": "自行车棚＋电瓶车停放，楼梯厅正北",
+      "area": 500
+    },
+    {
+      "id": "zone.green.strip",
+      "name": "绿化带",
+      "kind": "green",
+      "rect": [
+        [
+          16,
+          -38
+        ],
+        [
+          36,
+          -29
+        ]
+      ],
+      "note": "长翼东端北侧",
+      "area": 180
+    },
+    {
+      "id": "zone.west.yard",
+      "name": "西侧后勤院",
+      "kind": "service",
+      "rect": [
+        [
+          -24,
+          -24
+        ],
+        [
+          -14,
+          -9
+        ]
+      ],
+      "note": "食堂后勤门与餐车回车",
+      "area": 150
+    },
+    {
+      "id": "zone.sliver",
+      "name": "南侧绿化条",
+      "kind": "green",
+      "rect": [
+        [
+          -14,
+          -11
+        ],
+        [
+          -2,
+          -9
+        ]
+      ],
+      "note": "短翼南墙外",
+      "area": 24
+    }
+  ],
+  "buildings": [
+    {
+      "id": "building.main",
+      "name": "主楼",
+      "floors": 3,
+      "floorHeight": [
+        3.3,
+        3.6
+      ],
+      "totalHeight": 11,
+      "corridor": {
+        "width": 2.2,
+        "side": "south"
+      },
+      "wings": [
+        {
+          "id": "wing.long",
+          "name": "长翼（北）",
+          "size": [
+            30,
+            9
+          ],
+          "rect": [
+            [
+              -14,
+              -38
+            ],
+            [
+              16,
+              -29
+            ]
+          ]
+        },
+        {
+          "id": "wing.short",
+          "name": "短翼（西）",
+          "size": [
+            12,
+            18
+          ],
+          "rect": [
+            [
+              -14,
+              -29
+            ],
+            [
+              -2,
+              -11
+            ]
+          ]
+        }
+      ],
+      "stairTower": {
+        "center": [
+          -5,
+          -29
+        ],
+        "radius": 3.2,
+        "note": "圆弧楼梯塔 3 层通高，圆心的 3/4 落在建筑内（楼梯厅＋走廊西端＋短翼北端班），1/4 圆凸入内院；弧形玻璃＋黑框＋白色弧形栏板",
+        "protrusion": {
+          "area": 8.04,
+          "into": "zone.courtyard"
+        },
+        "cutCorner": [
+          {
+            "floor": 1,
+            "room": "corridor.main.1F",
+            "area": 8.04
+          },
+          {
+            "floor": 1,
+            "room": "class.main.1F.xiaoer",
+            "area": 8.04
+          },
+          {
+            "floor": 2,
+            "room": "corridor.main.2F",
+            "area": 8.04
+          },
+          {
+            "floor": 2,
+            "room": "class.main.2F.zhongyi",
+            "area": 8.04
+          },
+          {
+            "floor": 3,
+            "room": "corridor.main.3F",
+            "area": 8.04
+          },
+          {
+            "floor": 3,
+            "room": "class.main.3F.dayi",
+            "area": 8.04
+          }
+        ]
+      }
+    },
+    {
+      "id": "building.annex",
+      "name": "分楼",
+      "size": [
+        24,
+        10
+      ],
+      "rect": [
+        [
+          -24,
+          -48
+        ],
+        [
+          -14,
+          -24
+        ]
+      ],
+      "floors": 3,
+      "floorsUse": {
+        "1": "食堂（准备间/灶台做菜/备餐取餐/餐位）",
+        "2": "美食屋·美术专室·仓库",
+        "3": "行政会议室·行政办公室·园长室"
+      },
+      "corridor": {
+        "width": 2.2,
+        "side": "east",
+        "stairAt": -45,
+        "stairWidth": 3
+      },
+      "serviceDoor": {
+        "wall": "south",
+        "z": -24,
+        "note": "后勤门开向南侧西院，餐车不穿内院"
+      },
+      "linkToMain": {
+        "count": 1,
+        "wall": "x",
+        "value": -14,
+        "at": -33.5,
+        "zMustBeWithin": [
+          -38,
+          -29
+        ],
+        "width": 1.5,
+        "note": "只在夹角楼梯厅正对处开一门，其余墙体封闭"
+      }
+    }
+  ],
+  "floors": [
+    {
+      "id": "floor.main.1F",
+      "building": "main",
+      "level": 1,
+      "area": 486,
+      "rooms": [
+        "room.main.1F.stair",
+        "corridor.main.1F",
+        "corridor.main.short.1F",
+        "room.main.1F.print",
+        "room.main.1F.clinic",
+        "room.main.1F.wc",
+        "class.main.1F.baobao",
+        "class.main.1F.xiaoyi",
+        "class.main.1F.xiaoer"
+      ]
+    },
+    {
+      "id": "floor.main.2F",
+      "building": "main",
+      "level": 2,
+      "area": 486,
+      "rooms": [
+        "room.main.2F.stair",
+        "corridor.main.2F",
+        "corridor.main.short.2F",
+        "room.main.2F.store",
+        "room.main.2F.construct",
+        "room.main.2F.science",
+        "class.main.2F.daer",
+        "class.main.2F.zhongyi",
+        "class.main.2F.zhonger"
+      ]
+    },
+    {
+      "id": "floor.main.3F",
+      "building": "main",
+      "level": 3,
+      "area": 486,
+      "rooms": [
+        "room.main.3F.stair",
+        "corridor.main.3F",
+        "corridor.main.short.3F",
+        "room.main.3F.kiosk",
+        "room.main.3F.library",
+        "room.main.3F.meeting",
+        "class.main.3F.dayi",
+        "deck.play3f"
+      ]
+    },
+    {
+      "id": "floor.annex.1F",
+      "building": "annex",
+      "level": 1,
+      "area": 240,
+      "rooms": [
+        "corridor.annex.1F",
+        "room.annex.1F.canteen"
+      ]
+    },
+    {
+      "id": "floor.annex.2F",
+      "building": "annex",
+      "level": 2,
+      "area": 240,
+      "rooms": [
+        "corridor.annex.2F",
+        "room.annex.2F.food",
+        "room.annex.2F.art",
+        "room.annex.2F.store"
+      ]
+    },
+    {
+      "id": "floor.annex.3F",
+      "building": "annex",
+      "level": 3,
+      "area": 240,
+      "rooms": [
+        "corridor.annex.3F",
+        "room.annex.3F.meeting",
+        "room.annex.3F.office",
+        "room.annex.3F.principal"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room.main.1F.stair",
+      "floor": 1,
+      "type": "circulation",
+      "rect": [
+        [
+          -14,
+          -38
+        ],
+        [
+          -5,
+          -29
+        ]
+      ],
+      "name": "楼梯厅",
+      "note": "夹角楼 9×9，三层通高的圆弧楼梯塔；西墙一门通分楼（全楼唯一）",
+      "area": 81,
+      "doors": [
+        {
+          "to": "corridor.main.1F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.1F",
+      "floor": 1,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -5,
+          -31.2
+        ],
+        [
+          16,
+          -29
+        ]
+      ],
+      "width": 2.2,
+      "note": "长翼南侧走廊 2.2×21；x −5…16 段南向对内院开窗，西端接圆弧塔",
+      "area": 46.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.1F",
+          "face": "south",
+          "width": 2.2
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.short.1F",
+      "floor": 1,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -4.2,
+          -29
+        ],
+        [
+          -2,
+          -11
+        ]
+      ],
+      "width": 2.2,
+      "note": "短翼东侧走廊 2.2×18，南端接门卫室连廊（唯一入口），北端与长翼走廊成夹角",
+      "area": 39.6
+    },
+    {
+      "id": "room.main.1F.print",
+      "floor": 1,
+      "type": "service",
+      "name": "打印室",
+      "rect": [
+        [
+          -5,
+          -38
+        ],
+        [
+          -2.5,
+          -31.2
+        ]
+      ],
+      "note": "原「连接厅」的一半：打印＋文印",
+      "area": 17,
+      "doors": [
+        {
+          "to": "corridor.main.1F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.1F.clinic",
+      "floor": 1,
+      "type": "service",
+      "name": "保健室",
+      "rect": [
+        [
+          -2.5,
+          -38
+        ],
+        [
+          1,
+          -31.2
+        ]
+      ],
+      "note": "原「连接厅」的一半：晨检复测、隔离观察床",
+      "area": 23.8,
+      "doors": [
+        {
+          "to": "corridor.main.1F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.1F.wc",
+      "floor": 1,
+      "type": "service",
+      "name": "厕所",
+      "rect": [
+        [
+          1,
+          -38
+        ],
+        [
+          4.2,
+          -31.2
+        ]
+      ],
+      "note": "教职工＋外来人员，幼儿用各班自带的卫生间",
+      "area": 21.76,
+      "doors": [
+        {
+          "to": "corridor.main.1F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "class.main.1F.baobao",
+      "floor": 1,
+      "type": "class",
+      "name": "宝宝班",
+      "seats": 6,
+      "beds": 6,
+      "rect": [
+        [
+          4.2,
+          -38
+        ],
+        [
+          16,
+          -31.2
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              4.2,
+              -38
+            ],
+            [
+              10,
+              -31.2
+            ]
+          ],
+          "area": 39.44
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              10,
+              -38
+            ],
+            [
+              14.6,
+              -31.2
+            ]
+          ],
+          "beds": 6,
+          "area": 31.28
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              14.6,
+              -38
+            ],
+            [
+              16,
+              -34.6
+            ]
+          ],
+          "area": 4.76
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              14.6,
+              -34.6
+            ],
+            [
+              16,
+              -31.2
+            ]
+          ],
+          "area": 4.76
+        }
+      ],
+      "note": "长翼东端，托班 6 人；含尿布台与独立睡眠区，面积与其余班大致相等",
+      "area": 80.24,
+      "doors": [
+        {
+          "to": "corridor.main.1F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "class.main.1F.xiaoyi",
+      "floor": 1,
+      "type": "class",
+      "name": "小一班",
+      "seats": 25,
+      "beds": 25,
+      "rect": [
+        [
+          -14,
+          -20
+        ],
+        [
+          -4.2,
+          -11
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              -14,
+              -20
+            ],
+            [
+              -4.2,
+              -15.4
+            ]
+          ],
+          "area": 45.08
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              -14,
+              -15.4
+            ],
+            [
+              -4.2,
+              -12.8
+            ]
+          ],
+          "beds": 25,
+          "area": 25.48
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              -14,
+              -12.8
+            ],
+            [
+              -9.2,
+              -11
+            ]
+          ],
+          "area": 8.64
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              -9.2,
+              -12.8
+            ],
+            [
+              -4.2,
+              -11
+            ]
+          ],
+          "area": 9
+        }
+      ],
+      "note": "短翼最南端，**离校门最近的一间**：门卫室→连廊→进楼第一间",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.1F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "class.main.1F.xiaoer",
+      "floor": 1,
+      "type": "class",
+      "name": "小二班",
+      "seats": 25,
+      "beds": 25,
+      "rect": [
+        [
+          -14,
+          -29
+        ],
+        [
+          -4.2,
+          -20
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              -14,
+              -29
+            ],
+            [
+              -4.2,
+              -24.4
+            ]
+          ],
+          "area": 45.08
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              -14,
+              -24.4
+            ],
+            [
+              -4.2,
+              -21.8
+            ]
+          ],
+          "beds": 25,
+          "area": 25.48
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              -14,
+              -21.8
+            ],
+            [
+              -9.2,
+              -20
+            ]
+          ],
+          "area": 8.64
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              -9.2,
+              -21.8
+            ],
+            [
+              -4.2,
+              -20
+            ]
+          ],
+          "area": 9
+        }
+      ],
+      "note": "小一班北面一间，紧邻楼梯厅；东北角被圆弧塔切角 8.04 ㎡",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.1F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "room.main.2F.stair",
+      "floor": 2,
+      "type": "circulation",
+      "rect": [
+        [
+          -14,
+          -38
+        ],
+        [
+          -5,
+          -29
+        ]
+      ],
+      "name": "楼梯厅",
+      "note": "夹角楼 9×9，三层通高的圆弧楼梯塔；西墙一门通分楼（全楼唯一）",
+      "area": 81,
+      "doors": [
+        {
+          "to": "corridor.main.2F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.2F",
+      "floor": 2,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -5,
+          -31.2
+        ],
+        [
+          16,
+          -29
+        ]
+      ],
+      "width": 2.2,
+      "note": "长翼南侧走廊 2.2×21；x −5…16 段南向对内院开窗",
+      "area": 46.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.2F",
+          "face": "south",
+          "width": 2.2
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.short.2F",
+      "floor": 2,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -4.2,
+          -29
+        ],
+        [
+          -2,
+          -11
+        ]
+      ],
+      "width": 2.2,
+      "note": "短翼东侧走廊 2.2×18，南端接门卫室连廊（唯一入口），北端与长翼走廊成夹角",
+      "area": 39.6
+    },
+    {
+      "id": "room.main.2F.store",
+      "floor": 2,
+      "type": "service",
+      "name": "仓库",
+      "rect": [
+        [
+          -5,
+          -38
+        ],
+        [
+          -2.5,
+          -31.2
+        ]
+      ],
+      "note": "楼梯厅东侧第一间，教具·耗材",
+      "area": 17,
+      "doors": [
+        {
+          "to": "corridor.main.2F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.2F.construct",
+      "floor": 2,
+      "type": "special",
+      "name": "建构专室",
+      "rect": [
+        [
+          -2.5,
+          -38
+        ],
+        [
+          1,
+          -31.2
+        ]
+      ],
+      "note": "清水积木·碳化积木·轨道",
+      "area": 23.8,
+      "doors": [
+        {
+          "to": "corridor.main.2F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.2F.science",
+      "floor": 2,
+      "type": "special",
+      "name": "科学发现室",
+      "rect": [
+        [
+          1,
+          -38
+        ],
+        [
+          4.5,
+          -31.2
+        ]
+      ],
+      "note": "光影·磁·水管·标本",
+      "area": 23.8,
+      "doors": [
+        {
+          "to": "corridor.main.2F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "class.main.2F.daer",
+      "floor": 2,
+      "type": "class",
+      "name": "大二班",
+      "seats": 25,
+      "beds": 25,
+      "rect": [
+        [
+          4.5,
+          -38
+        ],
+        [
+          16,
+          -31.2
+        ]
+      ],
+      "parts": [
+        {
+          "type": "nap",
+          "rect": [
+            [
+              4.5,
+              -38
+            ],
+            [
+              8.7,
+              -31.2
+            ]
+          ],
+          "beds": 25,
+          "area": 28.56
+        },
+        {
+          "type": "passage",
+          "rect": [
+            [
+              8.7,
+              -35.6
+            ],
+            [
+              10.7,
+              -31.2
+            ]
+          ],
+          "area": 8.8
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              8.7,
+              -38
+            ],
+            [
+              10.7,
+              -35.6
+            ]
+          ],
+          "area": 4.8
+        },
+        {
+          "type": "activity",
+          "rect": [
+            [
+              10.7,
+              -38
+            ],
+            [
+              16,
+              -31.2
+            ]
+          ],
+          "area": 36.04
+        }
+      ],
+      "note": "实景照片所在班：进门先午睡房 → 中部小过道 → 过道墙内单起一间卫生间 → 尽端活动室",
+      "area": 78.2,
+      "doors": [
+        {
+          "to": "corridor.main.2F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "class.main.2F.zhongyi",
+      "floor": 2,
+      "type": "class",
+      "name": "中一班",
+      "seats": 28,
+      "beds": 28,
+      "rect": [
+        [
+          -14,
+          -29
+        ],
+        [
+          -4.2,
+          -20
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              -14,
+              -29
+            ],
+            [
+              -4.2,
+              -24.4
+            ]
+          ],
+          "area": 45.08
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              -14,
+              -24.4
+            ],
+            [
+              -4.2,
+              -21.8
+            ]
+          ],
+          "beds": 28,
+          "area": 25.48
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              -14,
+              -21.8
+            ],
+            [
+              -9.2,
+              -20
+            ]
+          ],
+          "area": 8.64
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              -9.2,
+              -21.8
+            ],
+            [
+              -4.2,
+              -20
+            ]
+          ],
+          "area": 9
+        }
+      ],
+      "note": "楼梯厅正南第一间（一班→二班自北向南）；东北角被圆弧塔切角 8.04 ㎡",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.2F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "class.main.2F.zhonger",
+      "floor": 2,
+      "type": "class",
+      "name": "中二班",
+      "seats": 28,
+      "beds": 28,
+      "rect": [
+        [
+          -14,
+          -20
+        ],
+        [
+          -4.2,
+          -11
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              -14,
+              -20
+            ],
+            [
+              -4.2,
+              -15.4
+            ]
+          ],
+          "area": 45.08
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              -14,
+              -15.4
+            ],
+            [
+              -4.2,
+              -12.8
+            ]
+          ],
+          "beds": 28,
+          "area": 25.48
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              -14,
+              -12.8
+            ],
+            [
+              -9.2,
+              -11
+            ]
+          ],
+          "area": 8.64
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              -9.2,
+              -12.8
+            ],
+            [
+              -4.2,
+              -11
+            ]
+          ],
+          "area": 9
+        }
+      ],
+      "note": "中一班南面一间，正对小一班上方",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.2F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "room.main.3F.stair",
+      "floor": 3,
+      "type": "circulation",
+      "rect": [
+        [
+          -14,
+          -38
+        ],
+        [
+          -5,
+          -29
+        ]
+      ],
+      "name": "楼梯厅",
+      "note": "夹角楼 9×9，三层通高的圆弧楼梯塔；西墙一门通分楼（全楼唯一）",
+      "area": 81,
+      "doors": [
+        {
+          "to": "corridor.main.3F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.3F",
+      "floor": 3,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -5,
+          -31.2
+        ],
+        [
+          16,
+          -29
+        ]
+      ],
+      "width": 2.2,
+      "note": "长翼南侧走廊 2.2×21；x −5…16 段南向对内院开窗",
+      "area": 46.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.3F",
+          "face": "south",
+          "width": 2.2
+        }
+      ]
+    },
+    {
+      "id": "corridor.main.short.3F",
+      "floor": 3,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -4.2,
+          -29
+        ],
+        [
+          -2,
+          -11
+        ]
+      ],
+      "width": 2.2,
+      "note": "短翼东侧走廊 2.2×18，南端接门卫室连廊（唯一入口），北端与长翼走廊成夹角",
+      "area": 39.6
+    },
+    {
+      "id": "room.main.3F.kiosk",
+      "floor": 3,
+      "type": "service",
+      "name": "小仓库",
+      "rect": [
+        [
+          -5,
+          -38
+        ],
+        [
+          -2.5,
+          -31.2
+        ]
+      ],
+      "note": "楼梯厅东侧第一间，户外器械收纳",
+      "area": 17,
+      "doors": [
+        {
+          "to": "corridor.main.3F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.3F.library",
+      "floor": 3,
+      "type": "special",
+      "name": "阅览室",
+      "rect": [
+        [
+          -2.5,
+          -38
+        ],
+        [
+          3.5,
+          -31.2
+        ]
+      ],
+      "note": "绘本阅览＋亲子共读，靠北墙采光",
+      "area": 40.8,
+      "doors": [
+        {
+          "to": "corridor.main.3F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "room.main.3F.meeting",
+      "floor": 3,
+      "type": "adult",
+      "name": "教师会议室",
+      "rect": [
+        [
+          3.5,
+          -38
+        ],
+        [
+          16,
+          -31.2
+        ]
+      ],
+      "seats": 12,
+      "audience": "adult",
+      "note": "长翼东端 12.5×6.8＝85 ㎡，12 座成人家具，兼教研与家长接待；不再被塔切角",
+      "area": 85,
+      "doors": [
+        {
+          "to": "corridor.main.3F",
+          "face": "south",
+          "width": 1.4
+        }
+      ]
+    },
+    {
+      "id": "class.main.3F.dayi",
+      "floor": 3,
+      "type": "class",
+      "name": "大一班",
+      "seats": 25,
+      "beds": 25,
+      "rect": [
+        [
+          -14,
+          -29
+        ],
+        [
+          -4.2,
+          -20
+        ]
+      ],
+      "parts": [
+        {
+          "type": "activity",
+          "rect": [
+            [
+              -14,
+              -29
+            ],
+            [
+              -4.2,
+              -24.4
+            ]
+          ],
+          "area": 45.08
+        },
+        {
+          "type": "nap",
+          "rect": [
+            [
+              -14,
+              -24.4
+            ],
+            [
+              -4.2,
+              -21.8
+            ]
+          ],
+          "beds": 25,
+          "area": 25.48
+        },
+        {
+          "type": "wc",
+          "rect": [
+            [
+              -14,
+              -21.8
+            ],
+            [
+              -9.2,
+              -20
+            ]
+          ],
+          "area": 8.64
+        },
+        {
+          "type": "storage",
+          "rect": [
+            [
+              -9.2,
+              -21.8
+            ],
+            [
+              -4.2,
+              -20
+            ]
+          ],
+          "area": 9
+        }
+      ],
+      "note": "楼梯厅南面第一间；东北角被圆弧塔切角 8.04 ㎡",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.3F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "deck.play3f",
+      "floor": 3,
+      "type": "deck",
+      "name": "三楼活动场",
+      "rect": [
+        [
+          -14,
+          -20
+        ],
+        [
+          -4.2,
+          -11
+        ]
+      ],
+      "surface": "artificial-turf",
+      "canopy": "red-corrugated",
+      "enclosure": "parapet-1.1",
+      "noRoofSlab": true,
+      "note": "短翼最南端（最外面）9.3×9＝83.7 ㎡ 露台，整面红色金属瓦楞顶棚＋外露钢桁架；与三层走廊相接，非独立屋顶操场",
+      "area": 88.2,
+      "doors": [
+        {
+          "to": "corridor.main.short.3F",
+          "face": "east",
+          "width": 1.5
+        }
+      ]
+    },
+    {
+      "id": "corridor.annex.1F",
+      "floor": 1,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -16.2,
+          -48
+        ],
+        [
+          -14,
+          -24
+        ]
+      ],
+      "width": 2.2,
+      "stairAt": -45,
+      "stairWidth": 3,
+      "note": "分楼东侧走廊 2.2×24，贴主楼；楼梯口在廊北端，行政/办公/专室的门全开在这条廊上",
+      "area": 52.8,
+      "doors": [
+        {
+          "to": "room.main.1F.stair",
+          "face": "east",
+          "width": 1.5,
+          "at": -33.5
+        }
+      ]
+    },
+    {
+      "id": "room.annex.1F.canteen",
+      "floor": 1,
+      "type": "service",
+      "name": "食堂",
+      "rect": [
+        [
+          -24,
+          -48
+        ],
+        [
+          -16.2,
+          -24
+        ]
+      ],
+      "parts": [
+        {
+          "type": "prep",
+          "rect": [
+            [
+              -24,
+              -48
+            ],
+            [
+              -16.2,
+              -42
+            ]
+          ],
+          "area": 46.8
+        },
+        {
+          "type": "cook",
+          "rect": [
+            [
+              -24,
+              -42
+            ],
+            [
+              -16.2,
+              -36
+            ]
+          ],
+          "area": 46.8
+        },
+        {
+          "type": "dining",
+          "rect": [
+            [
+              -24,
+              -36
+            ],
+            [
+              -16.2,
+              -30
+            ]
+          ],
+          "area": 46.8
+        },
+        {
+          "type": "seat",
+          "rect": [
+            [
+              -24,
+              -30
+            ],
+            [
+              -16.2,
+              -24
+            ]
+          ],
+          "area": 46.8
+        }
+      ],
+      "note": "门开在东侧分楼走廊；进门左手（西）依次 准备间 → 烧火灶台 → 做菜 → 尽端备餐取餐与餐位；后勤门单开在南墙，餐车走西院不穿内院",
+      "area": 187.2,
+      "doors": [
+        {
+          "to": "corridor.annex.1F",
+          "face": "east",
+          "width": 1.8
+        }
+      ]
+    },
+    {
+      "id": "corridor.annex.2F",
+      "floor": 2,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -16.2,
+          -48
+        ],
+        [
+          -14,
+          -24
+        ]
+      ],
+      "width": 2.2,
+      "stairAt": -45,
+      "stairWidth": 3,
+      "note": "分楼东侧走廊 2.2×24，贴主楼；楼梯口在廊北端，行政/办公/专室的门全开在这条廊上",
+      "area": 52.8
+    },
+    {
+      "id": "room.annex.2F.food",
+      "floor": 2,
+      "type": "special",
+      "name": "美食屋",
+      "rect": [
+        [
+          -24,
+          -48
+        ],
+        [
+          -16.2,
+          -39
+        ]
+      ],
+      "note": "楼梯口左手（北）：儿童灶台、小餐桌",
+      "area": 70.2,
+      "doors": [
+        {
+          "to": "corridor.annex.2F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    },
+    {
+      "id": "room.annex.2F.art",
+      "floor": 2,
+      "type": "special",
+      "name": "美术专室",
+      "rect": [
+        [
+          -24,
+          -39
+        ],
+        [
+          -16.2,
+          -29
+        ]
+      ],
+      "note": "正对楼梯口：本层最大，北墙采光，陶泥＋水粉",
+      "area": 78,
+      "doors": [
+        {
+          "to": "corridor.annex.2F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    },
+    {
+      "id": "room.annex.2F.store",
+      "floor": 2,
+      "type": "service",
+      "name": "仓库",
+      "rect": [
+        [
+          -24,
+          -29
+        ],
+        [
+          -16.2,
+          -24
+        ]
+      ],
+      "note": "楼梯口右手（南）：贴墙最小一间",
+      "area": 39,
+      "doors": [
+        {
+          "to": "corridor.annex.2F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    },
+    {
+      "id": "corridor.annex.3F",
+      "floor": 3,
+      "type": "circulation",
+      "isCorridor": true,
+      "rect": [
+        [
+          -16.2,
+          -48
+        ],
+        [
+          -14,
+          -24
+        ]
+      ],
+      "width": 2.2,
+      "stairAt": -45,
+      "stairWidth": 3,
+      "note": "分楼东侧走廊 2.2×24，贴主楼；楼梯口在廊北端，行政/办公/专室的门全开在这条廊上",
+      "area": 52.8
+    },
+    {
+      "id": "room.annex.3F.meeting",
+      "floor": 3,
+      "type": "adult",
+      "name": "行政会议室",
+      "rect": [
+        [
+          -24,
+          -48
+        ],
+        [
+          -16.2,
+          -38
+        ]
+      ],
+      "seats": 10,
+      "audience": "adult",
+      "note": "楼梯口左手（北）7.8×10＝78 ㎡，10 座成人家具，兼教研",
+      "area": 78,
+      "doors": [
+        {
+          "to": "corridor.annex.3F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    },
+    {
+      "id": "room.annex.3F.office",
+      "floor": 3,
+      "type": "adult",
+      "name": "行政办公室",
+      "rect": [
+        [
+          -24,
+          -38
+        ],
+        [
+          -16.2,
+          -29
+        ]
+      ],
+      "note": "正对楼梯口：行政与保教日常办公＋档案柜",
+      "area": 70.2,
+      "doors": [
+        {
+          "to": "corridor.annex.3F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    },
+    {
+      "id": "room.annex.3F.principal",
+      "floor": 3,
+      "type": "adult",
+      "name": "园长室",
+      "rect": [
+        [
+          -24,
+          -29
+        ],
+        [
+          -16.2,
+          -24
+        ]
+      ],
+      "note": "楼梯口右手（南）：独立一间",
+      "area": 39,
+      "doors": [
+        {
+          "to": "corridor.annex.3F",
+          "face": "east",
+          "width": 1.2
+        }
+      ]
+    }
+  ],
+  "gatehouse": {
+    "id": "gatehouse",
+    "size": [
+      5,
+      4
+    ],
+    "rect": [
+      [
+        -7,
+        -4
+      ],
+      [
+        -2,
+        0
+      ]
+    ],
+    "area": 20,
+    "floors": 1,
+    "height": 3.2,
+    "doorFace": "east",
+    "facing": "朝大门",
+    "canopy": "浅灰彩钢雨棚",
+    "plate": "门牌 6",
+    "checkin": "打卡机／晨检台",
+    "ground": "门外黄色网格禁停线",
+    "note": "**在大门西侧**（v4.0 纠错：原先画反了）。保安值守＋快递暂存＋广播；门外即石榴树与圆形木坐台"
+  },
+  "walk": {
+    "id": "walk.inbound",
+    "name": "入园动线（G7 人流用，v4.0 锁定）",
+    "note": "自大门至楼梯厅的门前序列；编号即图上先后。全程单向不回头。",
+    "steps": [
+      {
+        "n": 1,
+        "pos": [
+          0,
+          0
+        ],
+        "label": "大门 4 m（电动推拉门＋铁艺小门）"
+      },
+      {
+        "n": 2,
+        "pos": [
+          -4.5,
+          -2
+        ],
+        "label": "门卫室：打卡·晨检·登记（大门西侧）"
+      },
+      {
+        "n": 3,
+        "pos": [
+          -3.4,
+          -7.5
+        ],
+        "label": "入园连廊北行，右手边是小木屋"
+      },
+      {
+        "n": 4,
+        "pos": [
+          -3.4,
+          -11.5
+        ],
+        "label": "进楼 → 短翼走廊，**第一间即小一班**"
+      },
+      {
+        "n": 5,
+        "pos": [
+          -3.4,
+          -24.5
+        ],
+        "label": "继续北行 → 小二班"
+      },
+      {
+        "n": 6,
+        "pos": [
+          -9.5,
+          -30.5
+        ],
+        "label": "夹角 → 楼梯厅（圆弧塔），右转进长翼走廊"
+      }
+    ]
+  },
+  "courtyard": {
+    "runway": {
+      "strips": [
+        "#2C6FD1",
+        "#E5A24B",
+        "#2F8A57"
+      ],
+      "widthEach": 1,
+      "length": 28,
+      "axis": "E-W",
+      "crossStrip": true,
+      "note": "三色跑道沿内院长轴（E-W）贯穿 28 m，兼作 30 m 直跑；靠主楼檐口处另有一条垂直交叉成十字"
+    },
+    "flag": {
+      "pole": 8,
+      "platform": [
+        3,
+        2
+      ],
+      "position": "east"
+    },
+    "slide": {
+      "position": "east-yard-north",
+      "canopyColor": "#E5A24B",
+      "chuteColors": [
+        "#2F8A57",
+        "#E58FA8",
+        "#A93B2F"
+      ]
+    },
+    "treehouse": {
+      "position": [
+        1.2,
+        -7.2
+      ],
+      "host": "tree.osmanthus",
+      "material": "#A9773F",
+      "note": "木树屋架在桂花树上，平台＋栏杆＋木梯＋下方绳网"
+    },
+    "seats": {
+      "position": [
+        -3,
+        -25.5
+      ],
+      "rows": 2,
+      "note": "楼梯口两排座位，旁接花台，爬藤沿花架爬到二层"
+    }
+  },
+  "eastYard": {
+    "sandWater": {
+      "size": [
+        8,
+        8
+      ],
+      "position": "east-wall-south",
+      "waterDepth": 0.15
+    },
+    "climbing": {
+      "size": [
+        8,
+        5
+      ],
+      "position": "east-wall-mid"
+    },
+    "planting": {
+      "size": [
+        8,
+        2.5
+      ],
+      "position": "east-wall-north"
+    },
+    "note": "东院 8×20；滑梯（金字塔黄顶＋椰树立柱）在北，攀爬架居中，沙水区在南，贴东墙"
+  },
+  "classes": [
+    {
+      "id": "class.main.1F.xiaoyi",
+      "name": "小一班",
+      "floor": 1,
+      "seats": 25,
+      "beds": 25,
+      "wing": "short",
+      "order": 1,
+      "room": "class.main.1F.xiaoyi",
+      "note": "离校门最近"
+    },
+    {
+      "id": "class.main.1F.xiaoer",
+      "name": "小二班",
+      "floor": 1,
+      "seats": 25,
+      "beds": 25,
+      "wing": "short",
+      "order": 2,
+      "room": "class.main.1F.xiaoer"
+    },
+    {
+      "id": "class.main.1F.baobao",
+      "name": "宝宝班",
+      "floor": 1,
+      "seats": 6,
+      "beds": 6,
+      "wing": "long",
+      "order": 3,
+      "room": "class.main.1F.baobao"
+    },
+    {
+      "id": "class.main.2F.zhongyi",
+      "name": "中一班",
+      "floor": 2,
+      "seats": 28,
+      "beds": 28,
+      "wing": "short",
+      "order": 1,
+      "room": "class.main.2F.zhongyi",
+      "note": "楼梯厅正南第一间"
+    },
+    {
+      "id": "class.main.2F.zhonger",
+      "name": "中二班",
+      "floor": 2,
+      "seats": 28,
+      "beds": 28,
+      "wing": "short",
+      "order": 2,
+      "room": "class.main.2F.zhonger"
+    },
+    {
+      "id": "class.main.2F.daer",
+      "name": "大二班",
+      "floor": 2,
+      "seats": 25,
+      "beds": 25,
+      "wing": "long",
+      "order": 3,
+      "room": "class.main.2F.daer",
+      "note": "实景照片所在班"
+    },
+    {
+      "id": "class.main.3F.dayi",
+      "name": "大一班",
+      "floor": 3,
+      "seats": 25,
+      "beds": 25,
+      "wing": "short",
+      "order": 1,
+      "room": "class.main.3F.dayi"
+    }
+  ],
+  "totals": {
+    "classes": 7,
+    "children": 162,
+    "seatSum": 162,
+    "bedSum": 162,
+    "rooms": 36
+  },
+  "schedule": [
+    {
+      "start": "07:00",
+      "end": "08:00",
+      "label": "开园·保洁·备餐"
+    },
+    {
+      "start": "08:00",
+      "end": "08:30",
+      "label": "入园·晨检·换鞋"
+    },
+    {
+      "start": "08:30",
+      "end": "09:20",
+      "label": "户外（50min）"
+    },
+    {
+      "start": "09:20",
+      "end": "09:30",
+      "label": "盥洗·喝水"
+    },
+    {
+      "start": "09:30",
+      "end": "10:00",
+      "label": "学习活动"
+    },
+    {
+      "start": "10:00",
+      "end": "10:40",
+      "label": "区域游戏"
+    },
+    {
+      "start": "10:40",
+      "end": "11:00",
+      "label": "餐前准备"
+    },
+    {
+      "start": "11:00",
+      "end": "11:30",
+      "label": "午餐（餐车走后勤线）"
+    },
+    {
+      "start": "11:30",
+      "end": "12:00",
+      "label": "散步·如厕"
+    },
+    {
+      "start": "12:00",
+      "end": "14:10",
+      "label": "午睡（130min）"
+    },
+    {
+      "start": "14:10",
+      "end": "14:20",
+      "label": "起床·整理床铺"
+    },
+    {
+      "start": "14:20",
+      "end": "15:00",
+      "label": "户外（40min，各班出发错峰 0/5/10min）"
+    },
+    {
+      "start": "15:00",
+      "end": "15:15",
+      "label": "下午点心"
+    },
+    {
+      "start": "15:15",
+      "end": "15:20",
+      "label": "盥洗·如厕（点心后）"
+    },
+    {
+      "start": "15:20",
+      "end": "15:45",
+      "label": "区域游戏 / 专室"
+    },
+    {
+      "start": "15:45",
+      "end": "16:00",
+      "label": "整理·家长门外排队"
+    },
+    {
+      "start": "16:00",
+      "end": "16:30",
+      "label": "放学（教师送至门厅）"
+    },
+    {
+      "start": "16:30",
+      "end": "17:00",
+      "label": "离园·保洁·门卫交接（闭园）"
+    }
+  ],
+  "palette": {
+    "wall": "#F2EEE3",
+    "wallAlt": "#EDE6D6",
+    "roofTile": "#3B3B3D",
+    "frame": "#26262A",
+    "rubber": "#6E7176",
+    "runwayBlue": "#2C6FD1",
+    "runwayOrange": "#E5A24B",
+    "runwayGreen": "#2F8A57",
+    "wood": "#A9773F",
+    "deckRed": "#A93B2F",
+    "annexRoof": "#2A2A2C"
+  },
+  "cameras": [
+    {
+      "id": "cam.01.gate",
+      "name": "大门正视",
+      "pos": [
+        0,
+        1.7,
+        13
+      ],
+      "look": [
+        0,
+        4.5,
+        -14
+      ]
+    },
+    {
+      "id": "cam.02.court",
+      "name": "内院回望主楼",
+      "pos": [
+        16,
+        1.9,
+        -12
+      ],
+      "look": [
+        -6,
+        6,
+        -31
+      ]
+    },
+    {
+      "id": "cam.03.top",
+      "name": "内院俯视",
+      "pos": [
+        22,
+        24,
+        4
+      ],
+      "look": [
+        -4,
+        0,
+        -27
+      ]
+    },
+    {
+      "id": "cam.04.deck",
+      "name": "三楼活动场",
+      "pos": [
+        2,
+        13.6,
+        -13
+      ],
+      "look": [
+        -11,
+        10.4,
+        -15
+      ]
+    },
+    {
+      "id": "cam.05.corridor",
+      "name": "走廊自然角",
+      "pos": [
+        15,
+        4.2,
+        -30.1
+      ],
+      "look": [
+        -8,
+        3.4,
+        -30.1
+      ]
+    },
+    {
+      "id": "cam.06.class",
+      "name": "教室内部",
+      "pos": [
+        12,
+        1.45,
+        -33.4
+      ],
+      "look": [
+        2,
+        1.2,
+        -35.6
+      ]
+    },
+    {
+      "id": "cam.07.nap",
+      "name": "午睡室",
+      "pos": [
+        10.6,
+        1.35,
+        -32.4
+      ],
+      "look": [
+        6,
+        1,
+        -37
+      ]
+    },
+    {
+      "id": "cam.08.tower",
+      "name": "楼梯塔仰视",
+      "pos": [
+        1.5,
+        1.6,
+        -25
+      ],
+      "look": [
+        -5,
+        9,
+        -29
+      ]
+    }
+  ],
+  "budget": {
+    "drawCalls": 300,
+    "triangles": 1500000,
+    "onScreenCharacters": 80,
+    "textureMax": 2048,
+    "fps": {
+      "desktop": 60,
+      "laptop": 45,
+      "mobile": 30
+    }
+  },
+  "linkCanopy": {
+    "id": "canopy.entry",
+    "name": "入园连廊",
+    "width": 2.2,
+    "rect": [
+      [
+        -4.2,
+        -11
+      ],
+      [
+        -2,
+        -4
+      ]
+    ],
+    "area": 15.4,
+    "note": "自门卫室北侧直通短翼走廊南端，有顶；廊东侧即小木屋与桂花树"
+  },
+  "landscape": {
+    "trees": [
+      {
+        "id": "tree.osmanthus",
+        "name": "桂花树",
+        "at": [
+          1.2,
+          -7.2
+        ],
+        "crown": 5.6,
+        "note": "小木屋所在的大树，枝叶极密；秋季开花（金桂），是入园第一景"
+      },
+      {
+        "id": "tree.pomegranate",
+        "name": "石榴树",
+        "at": [
+          -8.6,
+          -6.4
+        ],
+        "crown": 3,
+        "seat": "circular-deck",
+        "seatRadius": 1.6,
+        "note": "门卫室外、圆形木坐台正中；春开石榴花、秋结石榴果"
+      },
+      {
+        "id": "tree.camphor.n1",
+        "name": "香樟",
+        "at": [
+          33.4,
+          -10.6
+        ],
+        "crown": 4.4
+      },
+      {
+        "id": "tree.camphor.n2",
+        "name": "香樟",
+        "at": [
+          33.4,
+          -26.4
+        ],
+        "crown": 4.4
+      },
+      {
+        "id": "tree.camphor.w1",
+        "name": "香樟",
+        "at": [
+          -21,
+          -10.8
+        ],
+        "crown": 4
+      },
+      {
+        "id": "tree.camphor.e1",
+        "name": "香樟",
+        "at": [
+          20,
+          -37
+        ],
+        "crown": 4
+      }
+    ],
+    "trellis": {
+      "at": [
+        -4.6,
+        -25
+      ],
+      "width": 1.4,
+      "heightTo": 2,
+      "note": "花架自楼梯口爬升到二层，种爬藤月季/凌霄；春·夏·秋三季有花"
+    },
+    "cats": {
+      "npc": "cat",
+      "count": [
+        1,
+        3
+      ],
+      "colors": [
+        "橘白",
+        "三花",
+        "狸花",
+        "黑白"
+      ],
+      "spawn": "围墙顶（东墙与北墙为主）",
+      "rule": "仅在没有幼儿户外时出现：07:00 前、08:30–09:20 与 14:20–15:10 户外时段退避消失、16:30 后、午间可卧于树下晒背；不得与幼儿同框",
+      "note": "来自隔壁小区的散养猫，属环境彩蛋，非饲养动物"
+    }
+  }
+}

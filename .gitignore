@@ -1,0 +1,46 @@
+node_modules/
+.DS_Store
+*.log
+04_基线/shots/tmp/
+05_交付/build/
+
+# 发布包是生成物：由 03_工程/tools/makerelease.mjs 从 03_工程/ 抽出来，不入库
+06_发布/
+06_发布.zip
+
+# 临时目录（对照图提取、一次性验证脚本）
+_tmp/
+
+# 对照图源素材（本地缓存，勿入库）
+05_交付/G3对照/_src/
+
+# WorkBuddy 工程数据（不是模型的一部分）
+.workbuddy/
+
+# --- 媒体大文件（录屏/截图，体积原因不入库） ---
+03_工程/_shots/
+04_基线/
+05_交付/
+*.mp4
+*.mov
+_port*.png
+
+# --- 密钥 / 凭证 / 机密（防误传） ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+secrets.*
+keys.json
+credentials.json
+*.token
+gho_*
+ghp_*
+*_token.json
+
+# --- 编辑器杂项 ---
+.vscode/
+.idea/

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>团结桥幼儿园分园 · 3D 沙盘</title>
+<!-- v8.6：原来这里挂了 jsDelivr 的访问统计脚本（@latest，未锁版本）。
+     公益版要发到微信群和学校服务器，页面上不该有第三方域名 —— 删掉。
+     deploycheck 里那条为它开的白名单也一起清了，否则「全部请求落在包内」是假绿灯。 -->
+<meta name="description" content="团结桥幼儿园分园的 3D 数字沙盘：三层教学楼、内院活动场、跑道与沙池，可切换四季天气与时刻。">
+<meta name="theme-color" content="#EFEDE8">
+<meta name="color-scheme" content="light">
+<!-- 内联 favicon：浏览器会自动请求 /favicon.ico，缺文件会报 404；用 data URI 直接消掉这个报错 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EFEDE8'/%3E%3Cpath d='M8 16 16 9l8 7v9a2 2 0 0 1-2 2h-3v-6h-6v6h-3a2 2 0 0 1-2-2z' fill='%23BFE3C0' stroke='%232A2622' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- 发微信群要能出卡片：微信读 og:title / og:description / og:image（缩略图必须是绝对路径或同目录图） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="团结桥幼儿园分园 · 3D 沙盘">
+<meta property="og:description" content="三层教学楼、内院活动场、跑道与沙池。可切换四季天气与一天中的时刻。">
+<meta property="og:image" content="./og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* ── 页面配色 token（v8.28）──────────────────────────────────
+     画布外的每一块面都只引用这些变量：页面底、中心柔光、卡片、字、强调色。
+     真值由 src/pagetheme.js 按「季 × 天气 × 昼夜」从契约 ui.theme 算出来写进来；
+     这里给的是**首帧占位**（和工程原来的奶油白一致），所以 JS 还没跑的时候不闪。
+     过渡时长统一用 --page-fade，一处改、全页同步。 */
+  :root {
+    --page-top: #EEF7F1;
+    --page-bottom: #FDF6F1;
+    --card: rgba(253, 250, 247, .92);
+    --card-soft: rgba(246, 241, 236, .92);
+    --line: rgba(62, 58, 56, .13);
+    --shadow: rgba(120, 96, 88, .20);
+    --ink: rgba(62, 58, 56, 1);
+    --ink-soft: rgba(62, 58, 56, .66);
+    --accent: #BFE3C0;
+    --on-accent: #2A2622;
+    --knob: #FFFFFF;
+    --track: rgba(62, 58, 56, .16);
+    --bar: #000000;
+    --cine-ink: #FFFFFF;
+    --page-fade: 2400ms;
+    --ease: cubic-bezier(.45, 0, .25, 1);
+    --decor-o: .085;
+  }
+  html { background: var(--page-bottom); }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    color: var(--ink);
+    transition: background-color var(--page-fade) var(--ease), color var(--page-fade) var(--ease);
+  }
+  /* 页面底（v8.29）：整页一条竖直渐变，和画布天空、雾色共用同一组色。
+     两层交叉淡入 —— 渐变里的颜色不参与 transition，单层换色只会啪一下跳；
+     两层轮换时永远只改「看不见的那层」，所以不会叠出三层糊成一片。 */
+  #pagebg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  #pagebg i {
+    position: absolute; inset: 0; display: block; opacity: 0;
+    transition: opacity var(--page-fade) var(--ease);
+    will-change: opacity;
+  }
+  #pagebg i.on { opacity: 1; }
+  /* 页面纹样（v8.29）：一整层 SVG，只用点睛色画，整层 6% 透明度。
+     放在画布上面（z-index:2）—— 画布通常铺满全屏，放下面等于看不见。
+     切季只切 html[data-deco]，靠 opacity 过渡淡入淡出，和渐变共用一条时间线。 */
+  #decor {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    color: var(--decor, var(--accent)); opacity: var(--decor-o, .085);
+    transition: color var(--page-fade) var(--ease), opacity var(--page-fade) var(--ease);
+  }
+  #decor svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+  #decor g { opacity: 0; transition: opacity var(--page-fade) var(--ease); }
+  html[data-deco="spring"] #decor g[data-k="spring"],
+  html[data-deco="summer"] #decor g[data-k="summer"],
+  html[data-deco="autumn"] #decor g[data-k="autumn"],
+  html[data-deco="winter"] #decor g[data-k="winter"],
+  html[data-deco="night"] #decor g[data-k="night"] { opacity: 1; }
+
+  /* 全屏染色（v8.29）：画布是俯视机位，画框里其实只看得到天空贴图的下半段，
+     渐变在画布里根本铺不开。所以渐变由这一层来给 —— 它盖在画布**上面**，
+     用 soft-light 把沙盘、天空、页面一起染成同一条上→下的色温。
+     这就是参考图「整盘泡在一种颜色里」的做法，而且接缝天然不存在。 */
+  #pagegrade {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    mix-blend-mode: soft-light; opacity: .72;
+  }
+  #pagegrade i {
+    position: absolute; inset: 0; display: block; opacity: 0;
+    transition: opacity var(--page-fade) var(--ease);
+  }
+  #pagegrade i.on { opacity: 1; }
+
+  /* 顶部染色带（v8.30，返工第 4/6 项）：soft-light 在浅底上压不住顶色，
+     秋·暮契约要的「紫粉顶 #C89AB8」进了画框也是橙（iso 俯角把 top 挡在水平线外，
+     可见天空全落在穹顶渐变 0.62 之后 = bottom 平涂）。所以这一层用 normal 混合、
+     只盖上半屏、alpha 从顶 0.95 衰减到 0 —— 把 top 色「叠」回去，而不是去「混」。
+     夜里这条带子透明（top 是深蓝，叠上去等于变脏），靠 html[data-night] 关闭。 */
+  /* v8.32（返工）：z-index 从 5 降到 3 —— 它只该染「天空」，必须压在
+     主体层 canvas.layer-fg(z-index:4) 之下，否则屋顶/建筑上半会被这层浅色
+     罩住发白（正是"主体脱离染色"漏掉的最后一层）。 */
+  #pagetop {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    mix-blend-mode: normal;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--page-top) 95%, transparent) 0%,
+      color-mix(in srgb, var(--page-top) 55%, transparent) 25%,
+      transparent 58%);
+    transition: opacity var(--page-fade) var(--ease);
+  }
+  html[data-night="1"] #pagetop { opacity: 0; }
+
+  /* 首帧定位时（pagetheme.apply）临时关掉全页过渡，避免「夜里打开先闪一下奶油白」 */
+  html.no-anim *, html.no-anim *::before, html.no-anim *::after { transition: none !important; }
+  canvas { display: block; position: relative; z-index: 0; }
+  /* v8.31（返工）：双 canvas 分层 —— 背景层（天空）在染色层 #pagegrade(z-index:3) 下面，
+     被染色；主体层叠在染色层上面，不受染色。
+     v8.32：顶部染色带 #pagetop 也降到 z-index 3（压在天空上、主体下），
+     确保"主体完全脱离一切染色层"，只有天空被染。 */
+  canvas.layer-bg { position: fixed; inset: 0; z-index: 0; }
+  canvas.layer-fg { position: fixed; inset: 0; z-index: 4; }
+  #hud {
+    position: fixed; left: calc(12px + env(safe-area-inset-left,0px)); top: calc(12px + env(safe-area-inset-top,0px)); z-index: 9;
+    font: 12px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--ink-soft); background: var(--card);
+    padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line);
+    pointer-events: none; white-space: pre;
+    transition: background-color var(--page-fade) var(--ease), color var(--page-fade) var(--ease),
+      border-color var(--page-fade) var(--ease);
+  }
+  #hud b { color: var(--ink); }
+  /* ── 首屏进度（v8.7）───────────────────────────────────────
+     实测：Slow 3G（150 KB/s）下首屏要 21 s，而其中 20.9 s 是下载 2.4 MB 的
+     three + 契约 —— 构建本身只有 0.6 s。原来这 21 s 只有一行「加载中…」，
+     用户看到的就是「链接坏了」。进度条的重点是**说清楚在干什么**，不是精确到百分比。 */
+  #boot {
+    position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; padding: 28px;
+    background: var(--page-bg); color: var(--ink-soft); text-align: center;
+    font: 14px/1.7 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    transition: opacity .35s ease, background-color var(--page-fade) var(--ease);
+  }
+  #boot.done { opacity: 0; pointer-events: none; }
+  #boot .bt { font-size: 17px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
+  #boot .bs { font-size: 13px; color: var(--ink-soft); min-height: 1.7em; }
+  #boot .bbar {
+    width: 240px; height: 4px; border-radius: 999px; overflow: hidden;
+    background: var(--track);
+  }
+  #boot .bbar i {
+    display: block; height: 100%; width: 0%; border-radius: 999px;
+    background: var(--accent); transition: width .3s ease;
+  }
+  #boot .bh { font-size: 12px; color: var(--ink-soft); opacity: .8; min-height: 1.6em; }
+  @media (prefers-reduced-motion: reduce) {
+    #boot, #boot .bbar i { transition: none; }
+    /* 无障碍：不想要动画的人就别给他 1.8 s 的变色 */
+    :root { --page-fade: 0ms; }
+    #pagebg i { transition: none; }
+  }
+  /* 读屏用：视觉隐藏，但无障碍树里在（v8.6） */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  /* 版权行：不放画面中央，右下角一枚极淡的小字，不影响构图 */
+  #credit {
+    position: fixed; right: calc(8px + env(safe-area-inset-right,0px)); bottom: calc(6px + env(safe-area-inset-bottom,0px));
+    z-index: 8; font: 11px/1.4 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink-soft); background: var(--card); padding: 2px 7px; border-radius: 4px;
+    pointer-events: none; user-select: none; opacity: .78;
+    transition: background-color var(--page-fade) var(--ease), color var(--page-fade) var(--ease);
+  }
+  /* 「减少动态效果」提示条：系统开了这个偏好时，动画默认静止，给一个手动播放按钮 */
+  #motion {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(14px + env(safe-area-inset-bottom,0px)); z-index: 10;
+    font: 13px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 999px; box-shadow: 0 2px 10px var(--shadow);
+    display: none; align-items: center; gap: 10px;
+    transition: background-color var(--page-fade) var(--ease), color var(--page-fade) var(--ease),
+      border-color var(--page-fade) var(--ease);
+  }
+  #motion.on { display: flex; }
+  #motion button {
+    font: inherit; color: var(--ink); background: var(--card-soft); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    transition: background-color var(--page-fade) var(--ease), color var(--page-fade) var(--ease);
+  }
+  #motion button:hover { background: var(--track); }
+  /* 系统开了「减少动态效果」：CSS 过渡与动画也一并压掉，只留状态切换 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- 页面底（画布外）：底色与柔光都在 CSS 里，颜色由 JS 写进 --page-bg / --page-glow。
+     z-index:-1 —— 画布（静态、z-index:0）照样盖在它上面。 -->
+<div id="pagegrade" aria-hidden="true"><i id="pagegrade-a" class="on"></i><i id="pagegrade-b"></i></div>
+<div id="pagetop" aria-hidden="true"></div>
+<div id="hud"></div>
+<div id="boot">
+  <div class="bt">团结桥幼儿园分园 · 3D 沙盘</div>
+  <div class="bs" id="boot-stage">正在载入运行时代码…</div>
+  <div class="bbar"><i id="boot-bar"></i></div>
+  <div class="bh" id="boot-hint"></div>
+</div>
+<!-- 读屏与搜索引擎的可读替代（v8.6）：canvas 本身不带任何文字信息 -->
+<p class="sr-only" id="scene-desc">这是一个团结桥幼儿园分园的三维沙盘模型。场景包括：一栋三层教学楼（L 形，东端是圆弧楼梯塔、南侧是通高外廊），
+内院的橡胶颗粒活动场与沙池，场地东侧的直线跑道，以及围墙外圈的行道树与绿化带。画面可以切换春夏秋冬四季、
+晴阴雨雾雪五种天气，以及一天中从早到晚的时刻。</p>
+<div id="credit">Three.js © three.js authors, MIT License</div>
+<div id="motion" role="status">
+  <span>已按系统偏好暂停动画</span>
+  <button type="button" id="motion-play">播放</button>
+</div>
+<!-- 老系统兜底：importmap 要 Safari 16.4 / Chrome 89 以上。
+     iPad 上卡在 iOS 15 或 16.0–16.3 的话，整个页面就是纯白 —— 连报错都没有，
+     使用者只会以为「链接坏了」。所以先判断能力，说人话，别让人对着白屏猜。
+     这段是普通 script（不是 module），正好能在模块加载失败之前跑起来。 -->
+<script>
+  (function () {
+    var hud = document.getElementById('hud');
+    function fail(msg) {
+      hud.style.display = 'none';
+      document.body.insertAdjacentHTML('beforeend',
+        '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;' +
+        'padding:28px;background:#EFEDE8;color:#3E4348;text-align:center;' +
+        'font:15px/1.85 \'PingFang SC\',\'Microsoft YaHei\',system-ui,sans-serif">' +
+        '<div style="max-width:520px">' + msg + '</div></div>');
+    }
+    var canImportMap = !!(window.HTMLScriptElement && HTMLScriptElement.supports &&
+                         HTMLScriptElement.supports('importmap'));
+    if (!canImportMap) {
+      fail('<b style="font-size:17px">这个浏览器版本太旧，打不开 3D 场景</b><br><br>' +
+           '需要 <b>Safari 16.4</b>（iOS / iPadOS 16.4，2023 年 3 月）或更新的系统，' +
+           '电脑上 Chrome、Edge 也可以。<br><br>' +
+           '在 iPad 上：设置 → 通用 → 软件更新，升级后重新打开本页。');
+      return;
+    }
+    // 能力有、但还是没起来（网络断了、文件没传全）：12 秒后给提示，而不是一直转圈
+    setTimeout(function () {
+      var boot = document.getElementById('boot');
+      if (boot && !boot.classList.contains('done')) {
+        fail('<b style="font-size:17px">场景没能加载出来</b><br><br>' +
+             '可能是网络不通，或者资源没传完整。刷新一次试试；<br>' +
+             '仍然不行的话，确认上传时 <b>src/</b> 和 <b>vendor/</b> 两个目录都在。');
+      }
+    }, 8000);
+  })();
+</script>
+<!-- 首屏进度与长任务观测（v8.7）。
+     放在所有 module 之前：进度要能从「第一毫秒」就开始显示，
+     而 module 一旦开始执行就已经下载完了 —— 那 20 s 的等待恰恰全在 module 之外。
+     同时在这里挂 PerformanceObserver，才能量到「构建几何」那次长任务。 -->
+<script>
+  (function () {
+    var t0 = performance.now();
+    var elStage = document.getElementById('boot-stage');
+    var elBar = document.getElementById('boot-bar');
+    var elHint = document.getElementById('boot-hint');
+    var BOOT = { t0: t0, stage: '载入运行时代码', pct: 3 };
+    window.__BOOT = BOOT;
+
+    // 进度只能单调前进，避免「资源计数抖动」把条拉回去
+    window.__PROG = function (stage, pct) {
+      if (pct != null && pct > BOOT.pct) BOOT.pct = pct;
+      if (stage) BOOT.stage = stage;
+      elStage.textContent = BOOT.stage + '…';
+      elBar.style.width = Math.max(2, Math.min(100, BOOT.pct)) + '%';
+      BOOT.tAt = performance.now() - t0;
+    };
+    window.__PROG_DONE = function () {
+      var b = document.getElementById('boot');
+      if (!b) return;
+      elBar.style.width = '100%';
+      b.classList.add('done');
+      setTimeout(function () { b.remove(); }, 420);
+      BOOT.total = Math.round(performance.now() - t0);
+    };
+
+    /* 资源进度：每完成一个模块就把条往前推一点（不猜字节，只数个数） */
+    var seen = 0;
+    setInterval(function () {
+      if (BOOT.done) return;
+      var n = performance.getEntriesByType('resource').length;
+      if (n > seen) {
+        seen = n;
+        // 传输阶段占 3%–58%：模块数只是粗估（实测 20 个左右）
+        window.__PROG(null, 3 + Math.min(55, (n / 20) * 55));
+      }
+    }, 220);
+
+    // 4 s 还没好就别让人干等，说清楚为什么慢
+    setTimeout(function () {
+      if (BOOT.pct < 60 && elHint) {
+        elHint.textContent = '首次打开要下载约 2.9 MB（three.js 占 2.1 MB），慢网下会久一点；之后走缓存。';
+      }
+    }, 4000);
+
+    /* 长任务：验收要求「主线程最长任务 < 300 ms」 */
+    window.__LONGTASKS = [];
+    try {
+      new PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (e) {
+          window.__LONGTASKS.push({ d: Math.round(e.duration), s: Math.round(e.startTime) });
+        });
+      }).observe({ entryTypes: ['longtask'] });
+    } catch (e) { /* 老浏览器没有 longtask */ }
+  })();
+</script>
+
+<!-- three 走 vendor/（由 tools/vendorthree.mjs 从 node_modules 固化出的依赖闭包）。
+     用相对路径而不是 /node_modules/…：发布时 node_modules 不上传，
+     绝对路径会让线上白屏而本地正常 —— 本地与线上必须是同一条路。 -->
+<!-- 预载：three 两个文件占 2.1 MB、契约 237 KB。不写这三行，
+     浏览器要等 main.js 解析到 import 才开始下载它们，在 HTTP/1.1 下是几秒的差别。 -->
+<link rel="modulepreload" href="./vendor/three/core/three.core.js">
+<link rel="modulepreload" href="./vendor/three/core/three.module.js">
+<link rel="modulepreload" href="./src/scene.data.js">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/core/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+<!-- 量「模块图求值」用：这行在所有 import 求值之前跑，main.js 的第一行在之后跑，
+     两个时间戳之差就是 three + addons + 契约的解析与执行时间。 -->
+<script type="module">window.__T_MOD = performance.now();</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

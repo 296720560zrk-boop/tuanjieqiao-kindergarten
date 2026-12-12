@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "project": "团结桥分园 · Kindergarten Living Diorama",
+    "version": "3.1",
+    "date": "2026-11-30",
+    "unit": "m",
+    "axis": { "up": "Y", "east": "+X", "south": "+Z" },
+    "origin": "gate.center",
+    "note": "尺寸唯一真源。改任何比例只改本文件，不碰模型。"
+  },
+
+  "site": {
+    "size": [60, 48],
+    "area": 2880,
+    "wallHeight": 2.2,
+    "boundary": { "x": [-24, 36], "z": [-48, 0] },
+    "gate": { "center": [0, 0], "width": 4 }
+  },
+
+  "zones": [
+    { "id": "zone.annex.yard",  "rect": [[-24, -48], [0, -38]],  "kind": "service", "area": 240, "note": "分楼本体占位" },
+    { "id": "zone.main.long",   "rect": [[-24, -38], [12, -29]], "kind": "building", "area": 324 },
+    { "id": "zone.main.short",  "rect": [[-24, -29], [-15, -11]], "kind": "building", "area": 162 },
+    { "id": "zone.courtyard",   "rect": [[-15, -29], [15, -9]],  "kind": "playground", "area": 600 },
+    { "id": "zone.east.yard",   "rect": [[15, -29], [36, -9]],   "kind": "playground", "area": 420, "note": "沙水区沿东墙、种植带、大树" },
+    { "id": "zone.forecourt",   "rect": [[-24, -9], [36, 0]],    "kind": "entry", "area": 540, "depth": 9 },
+    { "id": "zone.service.strip", "rect": [[0, -48], [36, -38]], "kind": "service", "area": 360, "note": "卸货、排烟机组、垃圾分类" },
+    { "id": "zone.green.strip", "rect": [[12, -38], [36, -29]],  "kind": "green", "area": 216 },
+    { "id": "zone.sliver",      "rect": [[-24, -11], [-15, -9]], "kind": "green", "area": 18, "note": "短翼南端与内院南缘之间的边角" }
+  ],
+
+  "buildings": [
+    {
+      "id": "building.main",
+      "floors": 3,
+      "floorHeight": [3.3, 3.6],
+      "totalHeight": 11,
+      "shape": "L",
+      "wing": { "long": [36, 9], "short": [9, 18] },
+      "stairTower": { "id": "tower.arc", "type": "arc-glass", "radius": 4, "anchor": [-15, -29] },
+      "corridor": { "width": 2.2 },
+      "facade": { "wall": "#F2EEE3", "windowFrame": "#26262A", "roofTile": "#3B3B3D", "parapet": "half-round-white" },
+      "blindWall": { "wing": "long", "northFace": { "x": [-24, 0], "note": "与分楼贴邻，24m 不开窗" } }
+    },
+    {
+      "id": "building.annex",
+      "floors": 3,
+      "size": [24, 10],
+      "rect": [[-24, -48], [0, -38]],
+      "floorsUse": {
+        "1F": "食堂（独立后勤门、餐梯、排烟管）",
+        "2F": "美术专室 + 仓库 + 美食屋",
+        "3F": "园办 + 行政会议室（约 10 座，全成人家具）"
+      },
+      "serviceDoor": { "wall": "east", "x": 0, "note": "开向东侧外院，经围墙小门进货" }
+    },
+    {
+      "id": "building.main.short.3F",
+      "note": "短翼三层不封顶：北段封闭会议室，南段开敞露台，仅覆独立钢棚",
+      "rooms": [
+        { "id": "room.main.3F.meeting", "rect": [[-24, -29], [-15, -24]], "size": [9, 5], "area": 45, "type": "adult", "seats": 12, "roof": "flat" },
+        { "id": "deck.play3f", "rect": [[-24, -24], [-15, -11]], "size": [9, 13], "area": 117, "type": "deck", "surface": "artificial-turf", "canopy": "red-corrugated", "enclosure": "parapet-1.1", "noRoofSlab": true }
+      ]
+    },
+    {
+      "id": "building.main.long.3F",
+      "note": "三楼长翼仅 1 个班：东段大一班，西段为楼梯厅＋走廊＋教具储藏，不设班级",
+      "rooms": [
+        { "id": "class.main.3F.dayi", "wing": "long", "position": "east", "seats": 25, "beds": 25 },
+        { "id": "room.main.3F.hall", "area": 60, "type": "circulation", "note": "楼梯厅＋走廊＋储藏" }
+      ]
+    }
+  ],
+
+  "courtyard": {
+    "runway": { "strips": ["#2C6FD1", "#E5A24B", "#2F8A57"], "widthEach": 1, "length": 30, "axis": "E-W", "crossStrip": true },
+    "flag": { "pole": 8, "platform": [3, 2], "position": "west" },
+    "slide": { "position": "NE", "canopyColor": "#E5A24B", "chuteColors": ["#2F8A57", "#E58FA8", "#A93B2F"] },
+    "treehouse": { "position": "center", "material": "#A9773F" }
+  },
+
+  "eastYard": {
+    "sandWater": { "size": [14, 8], "position": "east-wall", "waterDepth": 0.15 },
+    "planting": { "size": [21, 2.5], "position": "east-wall-north" },
+    "note": "内院 30m 宽后场地东侧仍余 21m，按外院处理，沙水区仍落在东墙边，与原描述一致"
+  },
+
+  "classes": [
+    { "id": "class.main.1F.xiaoyi",  "name": "小一班", "floor": 1, "seats": 25, "beds": 25, "wing": "long",  "order": 1 },
+    { "id": "class.main.1F.xiaoer",  "name": "小二班", "floor": 1, "seats": 25, "beds": 25, "wing": "long",  "order": 2 },
+    { "id": "class.main.1F.baobao",  "name": "宝宝班", "floor": 1, "seats": 6,  "beds": 6,  "wing": "short", "order": 3 },
+    { "id": "class.main.2F.zhongyi", "name": "中一班", "floor": 2, "seats": 28, "beds": 28, "wing": "long",  "order": 1 },
+    { "id": "class.main.2F.zhonger", "name": "中二班", "floor": 2, "seats": 28, "beds": 28, "wing": "long",  "order": 2 },
+    { "id": "class.main.2F.daer",    "name": "大二班", "floor": 2, "seats": 25, "beds": 25, "wing": "short", "order": 3 },
+    { "id": "class.main.3F.dayi",    "name": "大一班", "floor": 3, "seats": 25, "beds": 25, "wing": "long",  "order": 1 }
+  ],
+  "totals": { "classes": 7, "children": 162, "seatSum": 162, "bedSum": 162 },
+
+  "schedule": [
+    { "start": "07:00", "end": "08:00", "label": "开园·保洁·备餐" },
+    { "start": "08:00", "end": "08:30", "label": "入园·晨检·换鞋" },
+    { "start": "08:30", "end": "09:20", "label": "户外（50min）" },
+    { "start": "09:20", "end": "09:30", "label": "盥洗·喝水" },
+    { "start": "09:30", "end": "10:00", "label": "学习活动" },
+    { "start": "10:00", "end": "10:40", "label": "区域游戏" },
+    { "start": "10:40", "end": "11:00", "label": "餐前准备" },
+    { "start": "11:00", "end": "11:30", "label": "午餐（餐车走后勤线）" },
+    { "start": "11:30", "end": "12:00", "label": "散步·如厕" },
+    { "start": "12:00", "end": "14:10", "label": "午睡（130min）" },
+    { "start": "14:10", "end": "14:20", "label": "起床·整理床铺" },
+    { "start": "14:20", "end": "15:00", "label": "户外（40min，各班出发错峰 0/5/10min）" },
+    { "start": "15:00", "end": "15:15", "label": "下午点心" },
+    { "start": "15:20", "end": "15:45", "label": "区域游戏 / 专室" },
+    { "start": "16:00", "end": "16:30", "label": "放学" },
+    { "start": "17:00", "end": "17:00", "label": "闭园" }
+  ],
+
+  "palette": {
+    "wall": "#F2EEE3", "wallAlt": "#EDE6D6", "roofTile": "#3B3B3D",
+    "frame": "#26262A", "rubber": "#6E7176",
+    "runwayBlue": "#2C6FD1", "runwayOrange": "#E5A24B", "runwayGreen": "#2F8A57",
+    "wood": "#A9773F", "deckRed": "#A93B2F", "annexRoof": "#2A2A2C"
+  },
+
+  "budget": { "drawCalls": 300, "triangles": 1500000, "onScreenCharacters": 80, "fps": { "desktop": 60, "laptop": 45, "mobile": 30 } }
+}

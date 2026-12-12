@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 468" width="100%" role="img">
+<title>团结桥分园总平面 v3.1（60×48）</title>
+<desc>分楼24×10贴北墙，主楼L形长翼36×9与短翼9×18，内院30×20居中，东侧外院21×20，前庭进深9米。九个分区面积合计恰好2880平方米。</desc>
+<text x="40" y="34" font-family="sans-serif" font-size="14" font-weight="500" fill="#333">团结桥分园 · 总平面 v3.1（60 × 48 m / 2880 ㎡）</text>
+<rect x="110" y="70" width="420" height="336" fill="none" stroke="#bbb" stroke-width="0.5" stroke-dasharray="6 4"/>
+<rect x="110" y="70" width="168" height="70" fill="#E6E2D8" stroke="#bbb" stroke-width="0.5"/>
+<rect x="278" y="70" width="252" height="70" fill="none" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="110" y="140" width="252" height="63" fill="#E6E2D8" stroke="#bbb" stroke-width="0.5"/>
+<rect x="362" y="140" width="168" height="63" fill="none" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="110" y="203" width="63" height="126" fill="#E6E2D8" stroke="#bbb" stroke-width="0.5"/>
+<rect x="173" y="203" width="210" height="140" fill="#F7F5F0" stroke="#bbb" stroke-width="0.5"/>
+<rect x="383" y="203" width="147" height="140" fill="none" stroke="#bbb" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="173" y="262" width="210" height="7" fill="#2C6FD1"/>
+<rect x="173" y="269" width="210" height="7" fill="#E5A24B"/>
+<rect x="173" y="276" width="210" height="7" fill="#2F8A57"/>
+<rect x="264" y="396" width="28" height="10" fill="#333"/>
+<text x="194" y="108" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">分楼 24×10</text>
+<text x="404" y="100" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">北侧后勤带 36×10</text>
+<text x="404" y="118" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">卸货·排烟·垃圾</text>
+<text x="236" y="176" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">长翼 36×9</text>
+<text x="446" y="176" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">绿化 24×9</text>
+<text x="141" y="240" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">短翼</text>
+<text x="141" y="258" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">9×18</text>
+<text x="278" y="250" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">三色跑道 30 m</text>
+<text x="278" y="320" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">内院 30×20</text>
+<text x="456" y="236" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#333">东侧外院 21×20</text>
+<text x="456" y="254" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">沙水区·种植带</text>
+<text x="150" y="372" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">前庭进深 9 m</text>
+<text x="278" y="386" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#888">校门</text>
+<text x="40" y="428" font-family="sans-serif" font-size="12" fill="#333">纵向 10 ＋ 9 ＋ 20 ＋ 9 ＝ 48 m ✓</text>
+<text x="40" y="450" font-family="sans-serif" font-size="12" fill="#333">横向 9 ＋ 30 ＋ 21 ＝ 60 m ✓　分区面积合计 2880 ㎡，零余量</text>
+</svg>
